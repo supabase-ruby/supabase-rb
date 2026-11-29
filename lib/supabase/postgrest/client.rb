@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "faraday"
+require "faraday/gzip"
 require "faraday/follow_redirects"
 
 require_relative "request_builder"
@@ -174,6 +175,9 @@ module Supabase
       def build_session
         Faraday.new(url: @base_url, ssl: { verify: @verify }, proxy: @proxy) do |f|
           f.request :url_encoded
+          # Faraday 2 dropped Faraday 1's built-in decompression; without this the body
+          # reaches JSON.parse still compressed.
+          f.request :gzip
           f.options.params_encoder = Faraday::FlatParamsEncoder
           # Follow 3xx like supabase-py's httpx `follow_redirects=True`, so a
           # PostgREST/proxy redirect doesn't surface as an APIError.

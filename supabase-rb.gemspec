@@ -34,6 +34,7 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency "faraday", "~> 2.0"
   spec.add_dependency "faraday-follow_redirects", "~> 0.3"
+  spec.add_dependency "faraday-gzip", "~> 3.0"
   spec.add_dependency "faraday-multipart", "~> 1.0"
   spec.add_dependency "jwt", "~> 2.8"
   # websocket-client-simple powers the default Realtime transport so
